@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Happy Valentine's Day ❤️</title>
+
+    <!-- Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="background-hearts"></div>
+
+<div class="page-wrapper">
+
+    <h2 class="main-header">
+        ❤️ Happy Valentine's Day Akiii ❤️
+    </h2>
+
+    <div class="valentine-card" id="card">
+
+        <h1 id="question">
+            Will you be my Valentine? 💌
+        </h1>
+
+        <div class="button-group" id="buttonGroup">
+            <button id="yesBtn" class="yes-btn">
+                Yes ❤️
+            </button>
+
+            <button id="noBtn" class="no-btn">
+                No 💔
+            </button>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Local Yay Sound -->
+<audio id="yaySound" src="yay.mp3"></audio>
+
+<script>
+    const question = document.getElementById("question");
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const yaySound = document.getElementById("yaySound");
+    const buttonGroup = document.getElementById("buttonGroup");
+    const card = document.getElementById("card");
+    const header = document.querySelector(".main-header");
+
+    let clickCount = 0;
+    let firstNoClicked = false;
+    let yesScale = 1;
+
+    const messages = [
+        "Ooops, namali pislit? 😁",
+        "Hala, wait sure na labb? 🥹",
+        "Isipa naay tadong 😚",
+        "No gayud? ☹️",
+        "Last chance 😭",
+        "Dapat mag yes ikaw! 🤨",
+        "Yes lagi baaa🥹",
+        "No nasab? 😭",
+        "Dakoe na ini di pa gihapon yes? 🥹",
+        "WILL YOU BE MY VALENTINE, AKII? 🥰",
+    ];
+
+    noBtn.addEventListener("click", function() {
+        clickCount++;
+
+        if (clickCount <= messages.length) {
+            question.textContent = messages[clickCount - 1];
+        }
+
+        if (!firstNoClicked) {
+            yesBtn.textContent = "Okay, YES! ❤️";
+            firstNoClicked = true;
+
+            buttonGroup.style.flexDirection = "column";
+            buttonGroup.style.alignItems = "center";
+        }
+
+        yesScale += 0.07;
+        yesBtn.style.transform = `scale(${yesScale})`;
+
+        card.style.padding = `${60 + clickCount * 6}px ${50 + clickCount * 4}px`;
+
+        header.style.transform = `translateY(-${clickCount * 4}px)`;
+
+        let scaleDown = 1 - (clickCount * 0.08);
+
+        if (scaleDown <= 0.2) {
+            noBtn.style.display = "none";
+        } else {
+            noBtn.style.transform = `scale(${scaleDown})`;
+            noBtn.style.opacity = scaleDown;
+        }
+    });
+
+    yesBtn.addEventListener("click", function() {
+
+        question.innerHTML = "YAYYYYY ❤️ I LOVE YOU SO MUCH 🥰💘";
+        noBtn.style.display = "none";
+        yesBtn.style.transform = "scale(1.15)";
+
+        // Play sound
+        yaySound.currentTime = 0;
+        yaySound.play();
+
+        // Confetti
+        confetti({
+            particleCount: 170,
+            spread: 110,
+            origin: { y: 0.6 }
+        });
+    });
+</script>
+
+</body>
+</html>
